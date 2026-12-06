@@ -1,386 +1,404 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Senior Frontend Developer Portfolio - Crafting exceptional digital experiences">
-    <title>John Doe | Creative Developer</title>
-    
-    <!-- Preload critical resources -->
-    <link rel="preload" href="css/style.css" as="style">
-    <link rel="preload" href="js/main.js" as="script">
-    
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <!-- Styles -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/animations.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amir | Under construction</title>
+<meta name="description" content="Amir’s site is under construction. Catch bricks to help build it, or email amiirnlz79@gmail.com.">
+<meta name="theme-color" content="#161029">
+<meta property="og:title" content="Amir | Under construction">
+<meta property="og:description" content="Site rebuild in progress. Catch bricks to help finish it.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23231942'/%3E%3Crect x='1' y='2' width='6' height='4' fill='%23e4572e'/%3E%3Crect x='1' y='2' width='6' height='1' fill='%23ff8c61'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#161029; --night:#231942; --dusk:#5e548e; --locked:#3a2f66;
+  --amber:#ffb703; --brick:#e4572e; --cream:#fff1d0; --mint:#7bd88f;
+  --display:"Press Start 2P",ui-monospace,monospace;
+  --body:"VT323",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--deep)}
+body{
+  margin:0;min-height:100vh;color:var(--cream);
+  font:1.5rem/1.35 var(--body);
+  background:radial-gradient(#ffffff0f 1px,transparent 1px) 0 0/8px 8px,var(--deep);
+}
+.hazard{height:16px;background:repeating-linear-gradient(-45deg,var(--amber) 0 12px,var(--deep) 12px 24px)}
+main{width:min(960px,100% - 32px);margin:0 auto;padding:32px 0 40px;display:grid;gap:32px}
+h1{font:400 clamp(1.1rem,4.6vw,2.25rem)/1.4 var(--display);margin:0;text-shadow:4px 4px 0 var(--brick)}
+h2{font:400 .95rem/1.5 var(--display);margin:0}
+p{margin:0}
+.lede{max-width:56ch;margin-top:16px;font-size:1.65rem}
+a{color:var(--amber)}
+:focus-visible{outline:4px solid var(--mint);outline-offset:3px}
+
+.cabinet{position:relative;border:4px solid var(--cream);box-shadow:8px 8px 0 var(--brick);background:var(--night)}
+canvas{display:block;width:100%;aspect-ratio:16/9;image-rendering:pixelated;touch-action:none;user-select:none}
+.overlay{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:16px;background:#161029e0}
+.overlay[hidden]{display:none}
+.overlay p{max-width:36ch}
+.hint{color:#b9aee0;font-size:1.3rem}
+.note{color:var(--mint)}
+
+.btn{
+  font:400 .75rem/1 var(--display);color:var(--deep);background:var(--amber);border:0;
+  padding:14px 18px;cursor:pointer;touch-action:manipulation;user-select:none;
+  box-shadow:inset -4px -4px 0 #b57f00,4px 4px 0 var(--deep);
+}
+.btn:hover{background:#ffc83d}
+.btn:active{transform:translate(2px,2px)}
+
+.hud{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin-top:24px}
+.stat{font:400 .7rem/1.6 var(--display)}
+.stat b{color:var(--amber);font-weight:400}
+.meter{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;flex:1 1 240px;min-width:200px}
+.meter i{height:16px;background:var(--locked)}
+.meter i.on{background:var(--brick);box-shadow:inset 0 4px 0 #ff8c61}
+
+.pad{display:none;gap:12px;margin-top:20px}
+.pad .btn{flex:1;padding:20px;font-size:1rem}
+@media (pointer:coarse){.pad{display:flex}}
+
+.badges{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:20px 0 0}
+.badges li{font:400 .6rem/1.4 var(--display);padding:8px 10px;border:4px solid var(--locked);color:#8d82b8}
+.badges li.got{border-color:var(--amber);color:var(--amber)}
+
+.contact{border:4px solid var(--dusk);padding:24px;display:grid;gap:14px;justify-items:start}
+.mail{font:400 clamp(.7rem,2.9vw,1.05rem)/1.6 var(--display);overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+.copied{color:var(--mint)}
+
+footer{font-size:1.25rem;color:#b9aee0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.btn:active{transform:none}}
+</style>
 </head>
 <body>
-    <!-- Loading Animation -->
-    <div class="loader-wrapper">
-        <div class="loader">
-            <div class="loader-circle"></div>
-            <div class="loader-text">INITIALIZING</div>
-        </div>
+<div class="hazard" aria-hidden="true"></div>
+
+<main>
+  <header>
+    <h1>Under construction</h1>
+    <p class="lede">Amir’s site is getting a rebuild. Catch 10 bricks to help finish it.</p>
+  </header>
+
+  <section aria-label="Brick catcher game">
+    <div class="cabinet">
+      <canvas id="game" width="320" height="180" role="img" aria-label="Pixel game: a builder in a yellow hard hat catches falling bricks to build a small house."></canvas>
+      <div class="overlay" id="overlay">
+        <h2 id="ovTitle">Build the site</h2>
+        <p id="ovText">Catch the falling bricks with your hard hat. 10 bricks finish the build.</p>
+        <p class="hint" id="ovNote">Move with arrow keys, A and D, the mouse, or by dragging on a touch screen.</p>
+        <button class="btn" id="ovBtn" type="button">Start building</button>
+      </div>
+      <noscript><p class="overlay">Turn on JavaScript to play. The site is still under construction.</p></noscript>
     </div>
 
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <a href="#home">
-                    <span class="logo-text">JD</span>
-                    <span class="logo-subtitle">Developer</span>
-                </a>
-            </div>
-            <ul class="nav-menu">
-                <li class="nav-item"><a href="#home" class="nav-link">Home</a></li>
-                <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
-                <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
-                <li class="nav-item"><a href="#skills" class="nav-link">Skills</a></li>
-                <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <div class="hamburger">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-        </div>
-    </nav>
+    <div class="hud">
+      <p class="stat">Bricks <b id="count">0/10</b></p>
+      <p class="stat">Time <b id="time">0.0s</b></p>
+      <p class="stat">Best <b id="best">--</b></p>
+      <div class="meter" id="meter" role="progressbar" aria-label="Construction progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+    </div>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-bg">
-            <div class="hero-particles" id="particles"></div>
-        </div>
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1 class="hero-title">
-                    <span class="title-line">Crafting Digital</span>
-                    <span class="title-line highlight">Experiences</span>
-                </h1>
-                <p class="hero-subtitle">
-                    Senior Frontend Developer specializing in React, TypeScript & Creative Coding
-                </p>
-                <div class="hero-cta">
-                    <a href="#projects" class="btn btn-primary">
-                        <span>View My Work</span>
-                        <i class="fas fa-arrow-right"></i>
-                    </a>
-                    <a href="#contact" class="btn btn-secondary">
-                        <i class="fas fa-paper-plane"></i>
-                        <span>Get In Touch</span>
-                    </a>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <div class="code-window">
-                    <div class="window-header">
-                        <div class="window-dots">
-                            <span class="dot red"></span>
-                            <span class="dot yellow"></span>
-                            <span class="dot green"></span>
-                        </div>
-                        <div class="window-title">portfolio.js</div>
-                    </div>
-                    <div class="window-content">
-                        <pre><code class="language-javascript">
-<span class="keyword">const</span> developer = {
-    name: <span class="string">"John Doe"</span>,
-    skills: [<span class="string">"React"</span>, <span class="string">"TypeScript"</span>, <span class="string">"Node.js"</span>],
-    passion: <span class="string">"Creating beautiful, performant web apps"</span>,
-    availableForHire: <span class="keyword">true</span>
-};
-                        </code></pre>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <div class="scroll-mouse">
-                <div class="scroll-wheel"></div>
-            </div>
-        </div>
-    </section>
+    <div class="pad">
+      <button class="btn" id="padL" type="button" aria-label="Move left">&#9664;</button>
+      <button class="btn" id="padR" type="button" aria-label="Move right">&#9654;</button>
+    </div>
 
-    <!-- About Section -->
-    <section id="about" class="section about">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">About Me</h2>
-                <p class="section-subtitle">Passionate about building the future of the web</p>
-            </div>
-            <div class="about-content">
-                <div class="about-image">
-                    <div class="image-wrapper">
-                        <img src="assets/images/profile.jpg" alt="John Doe" class="profile-img">
-                        <div class="image-border"></div>
-                    </div>
-                </div>
-                <div class="about-text">
-                    <h3 class="about-title">Hello! I'm John Doe</h3>
-                    <p class="about-description">
-                        I'm a Senior Frontend Developer with 5+ years of experience building high-performance web applications. 
-                        I specialize in React ecosystem, modern JavaScript, and creating seamless user experiences.
-                    </p>
-                    <p class="about-description">
-                        My approach combines technical excellence with creative problem-solving to deliver solutions that not 
-                        only work flawlessly but also delight users.
-                    </p>
-                    <div class="about-stats">
-                        <div class="stat-item">
-                            <div class="stat-number" data-target="50">0</div>
-                            <div class="stat-label">Projects Completed</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number" data-target="30">0</div>
-                            <div class="stat-label">Happy Clients</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number" data-target="5">0</div>
-                            <div class="stat-label">Years Experience</div>
-                        </div>
-                    </div>
-                    <div class="about-actions">
-                        <a href="#" class="btn btn-outline" download>
-                            <i class="fas fa-download"></i>
-                            Download CV
-                        </a>
-                        <div class="social-links">
-                            <a href="https://github.com/yourusername" target="_blank" aria-label="GitHub">
-                                <i class="fab fa-github"></i>
-                            </a>
-                            <a href="https://linkedin.com/in/yourusername" target="_blank" aria-label="LinkedIn">
-                                <i class="fab fa-linkedin"></i>
-                            </a>
-                            <a href="https://twitter.com/yourusername" target="_blank" aria-label="Twitter">
-                                <i class="fab fa-twitter"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <ul class="badges" aria-label="Achievements">
+      <li data-id="first">First brick <span class="sr">locked</span></li>
+      <li data-id="half">Halfway there <span class="sr">locked</span></li>
+      <li data-id="sure">Sure hands: finish with no drops <span class="sr">locked</span></li>
+    </ul>
+  </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="section projects">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Featured Projects</h2>
-                <p class="section-subtitle">A selection of my recent work</p>
-            </div>
-            <div class="projects-grid" id="projects-grid">
-                <!-- Projects will be dynamically loaded -->
-            </div>
-            <div class="projects-cta">
-                <a href="https://github.com/yourusername" target="_blank" class="btn btn-primary">
-                    <i class="fab fa-github"></i>
-                    <span>View All Projects</span>
-                </a>
-            </div>
-        </div>
-    </section>
+  <section class="contact" aria-labelledby="contactTitle">
+    <h2 id="contactTitle">Get in touch</h2>
+    <p>Want to work together or just say hi? Email me.</p>
+    <a class="mail" id="mail" href="mailto:amiirnlz79@gmail.com">amiirnlz79@gmail.com</a>
+    <div class="row">
+      <button class="btn" id="copy" type="button">Copy email</button>
+      <span class="copied" id="copyMsg" role="status"></span>
+    </div>
+  </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="section skills">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Technical Skills</h2>
-                <p class="section-subtitle">Technologies I work with</p>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3 class="category-title">
-                        <i class="fas fa-code"></i>
-                        Frontend
-                    </h3>
-                    <div class="skill-items">
-                        <div class="skill-item" data-skill="90">
-                            <div class="skill-header">
-                                <span class="skill-name">React</span>
-                                <span class="skill-percentage">90%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item" data-skill="85">
-                            <div class="skill-header">
-                                <span class="skill-name">TypeScript</span>
-                                <span class="skill-percentage">85%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item" data-skill="80">
-                            <div class="skill-header">
-                                <span class="skill-name">Next.js</span>
-                                <span class="skill-percentage">80%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3 class="category-title">
-                        <i class="fas fa-server"></i>
-                        Backend
-                    </h3>
-                    <div class="skill-items">
-                        <div class="skill-item" data-skill="75">
-                            <div class="skill-header">
-                                <span class="skill-name">Node.js</span>
-                                <span class="skill-percentage">75%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item" data-skill="70">
-                            <div class="skill-header">
-                                <span class="skill-name">Python</span>
-                                <span class="skill-percentage">70%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3 class="category-title">
-                        <i class="fas fa-tools"></i>
-                        Tools
-                    </h3>
-                    <div class="skill-items">
-                        <div class="skill-item" data-skill="95">
-                            <div class="skill-header">
-                                <span class="skill-name">Git</span>
-                                <span class="skill-percentage">95%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item" data-skill="85">
-                            <div class="skill-header">
-                                <span class="skill-name">Docker</span>
-                                <span class="skill-percentage">85%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <footer>
+    <p>&copy; 2026 Amir. Code on <a href="https://github.com/Amirnlz">GitHub</a>.</p>
+  </footer>
+</main>
 
-    <!-- Contact Section -->
-    <section id="contact" class="section contact">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Get In Touch</h2>
-                <p class="section-subtitle">Let's build something amazing together</p>
-            </div>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="info-item">
-                        <div class="info-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="info-text">
-                            <h3>Email</h3>
-                            <a href="mailto:john.doe@example.com">john.doe@example.com</a>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <div class="info-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div class="info-text">
-                            <h3>Location</h3>
-                            <p>San Francisco, CA</p>
-                        </div>
-                    </div>
-                    <div class="info-item">
-                        <div class="info-icon">
-                            <i class="fas fa-clock"></i>
-                        </div>
-                        <div class="info-text">
-                            <h3>Availability</h3>
-                            <p>Monday - Friday: 9:00 AM - 6:00 PM PST</p>
-                        </div>
-                    </div>
-                </div>
-                <form class="contact-form" id="contact-form">
-                    <div class="form-group">
-                        <input type="text" id="name" name="name" required>
-                        <label for="name">Your Name</label>
-                        <span class="focus-line"></span>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" id="email" name="email" required>
-                        <label for="email">Your Email</label>
-                        <span class="focus-line"></span>
-                    </div>
-                    <div class="form-group">
-                        <input type="text" id="subject" name="subject" required>
-                        <label for="subject">Subject</label>
-                        <span class="focus-line"></span>
-                    </div>
-                    <div class="form-group">
-                        <textarea id="message" name="message" rows="5" required></textarea>
-                        <label for="message">Your Message</label>
-                        <span class="focus-line"></span>
-                    </div>
-                    <button type="submit" class="btn btn-primary">
-                        <span>Send Message</span>
-                        <i class="fas fa-paper-plane"></i>
-                    </button>
-                </form>
-            </div>
-        </div>
-    </section>
+<p class="sr" id="live" aria-live="polite"></p>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-text">
-                    <p>&copy; 2023 John Doe. All rights reserved.</p>
-                    <p>Built with <i class="fas fa-heart"></i> and vanilla JavaScript</p>
-                </div>
-                <div class="footer-links">
-                    <a href="#home" class="footer-link">Home</a>
-                    <a href="#about" class="footer-link">About</a>
-                    <a href="#projects" class="footer-link">Projects</a>
-                    <a href="#skills" class="footer-link">Skills</a>
-                    <a href="#contact" class="footer-link">Contact</a>
-                </div>
-            </div>
-        </div>
-    </footer>
+<script>
+(() => {
+  "use strict";
+  const W = 320, H = 180, GROUND = 156, GOAL = 10;
+  const BX = 262, ROW_H = 8, BW = 44;           // building x, row height, width
+  const PMIN = 4, PMAX = BX - 14, PY = GROUND - 14;
+  const $ = id => document.getElementById(id);
+  const cv = $("game"), ctx = cv.getContext("2d");
+  ctx.imageSmoothingEnabled = false;
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    <!-- Back to Top Button -->
-    <button class="back-to-top" id="back-to-top" aria-label="Back to top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
+  const store = {
+    get(k){ try { return localStorage.getItem(k); } catch { return null; } },
+    set(k,v){ try { localStorage.setItem(k,v); } catch {} }
+  };
 
-    <!-- Scripts -->
-    <script src="js/scrollAnimations.js"></script>
-    <script src="js/main.js"></script>
+  /* ---------- sprites ---------- */
+  const PLAYER = [
+    "...YYYYY...","..YYYYYYY..",".YYYYYYYYY.",".OOOOOOOOO.",
+    "..SSSSSSS..","..SKSSSKS..","..SSSSSSS..","...BBBBB...",
+    ".SBBBBBBBS.",".SBBBBBBBS.","..BBBBBBB..","..PPP.PPP..",
+    "..PPP.PPP..","..KKK.KKK.."
+  ];
+  const PAL = {Y:"#ffd23f",O:"#ee9b00",S:"#f4b183",K:"#1d1b2f",B:"#3a86ff",P:"#5c4d7d"};
+  function sprite(g, rows, pal, x, y){
+    for (let r = 0; r < rows.length; r++)
+      for (let c = 0; c < rows[r].length; c++){
+        const k = rows[r][c];
+        if (k !== "."){ g.fillStyle = pal[k]; g.fillRect(x + c, y + r, 1, 1); }
+      }
+  }
+  function brick(g, x, y){
+    g.fillStyle = "#e4572e"; g.fillRect(x, y, 9, 5);
+    g.fillStyle = "#ff8c61"; g.fillRect(x, y, 9, 1);
+    g.fillStyle = "#a63a1c"; g.fillRect(x, y + 4, 9, 1); g.fillRect(x + 4, y + 1, 1, 3);
+  }
+  function wallRow(g, i){
+    const y = GROUND - ROW_H * (i + 1);
+    g.fillStyle = "#e4572e"; g.fillRect(BX, y, BW, ROW_H);
+    g.fillStyle = "#ff8c61"; g.fillRect(BX, y, BW, 1);
+    g.fillStyle = "#a63a1c"; g.fillRect(BX, y + ROW_H - 1, BW, 1);
+    for (let x = (i % 2) ? 5 : 11; x < BW; x += 11) g.fillRect(BX + x, y + 1, 1, ROW_H - 2);
+  }
+
+  /* ---------- static background (drawn once) ---------- */
+  const bg = document.createElement("canvas");
+  bg.width = W; bg.height = H;
+  (() => {
+    const g = bg.getContext("2d");
+    const bands = ["#1c1440","#261b55","#33256b","#4a3a85","#74569b","#b0719f"];
+    const bh = Math.ceil(GROUND / bands.length);
+    bands.forEach((c, i) => { g.fillStyle = c; g.fillRect(0, i * bh, W, bh); });
+
+    let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    g.fillStyle = "#fff1d0";
+    for (let i = 0; i < 28; i++) g.fillRect(Math.floor(rnd() * W), Math.floor(rnd() * 70), 1, 1);
+
+    const mx = 44, my = 30, r = 8;                       // moon
+    g.fillStyle = "#fff1d0";
+    for (let dy = -r; dy < r; dy++){
+      const hw = Math.round(Math.sqrt(r * r - (dy + .5) * (dy + .5)));
+      g.fillRect(mx - hw, my + dy, hw * 2, 1);
+    }
+    g.fillStyle = "#e6d3a8";
+    g.fillRect(mx - 3, my - 3, 2, 2); g.fillRect(mx + 2, my + 1, 3, 2); g.fillRect(mx - 4, my + 3, 2, 1);
+
+    const hill = (color, base, a, b, fa, fb) => {
+      g.fillStyle = color;
+      for (let x = 0; x < W; x++){
+        const h = Math.round(base + a * Math.sin(x / fa) + b * Math.sin(x / fb));
+        g.fillRect(x, GROUND - h, 1, h);
+      }
+    };
+    hill("#4a3a85", 38, 8, 4, 41, 15);
+    hill("#2b2150", 20, 6, 3, 29, 11);
+
+    g.fillStyle = "#7bd88f"; g.fillRect(0, GROUND, W, 1);   // grass
+    g.fillStyle = "#4f9a5a"; g.fillRect(0, GROUND + 1, W, 3);
+    g.fillStyle = "#6b4226"; g.fillRect(0, GROUND + 4, W, H - GROUND - 4);
+    for (let i = 0; i < 60; i++){
+      g.fillStyle = rnd() > .5 ? "#53331c" : "#8a5a34";
+      g.fillRect(Math.floor(rnd() * W), GROUND + 5 + Math.floor(rnd() * (H - GROUND - 6)), 2, 1);
+    }
+
+    const cx = 14, cy = GROUND - 9;                          // traffic cone
+    [[3,2],[2,4],[1,6],[0,8]].forEach(([o, w], i) => {
+      g.fillStyle = i === 1 ? "#fff1d0" : "#ff7b00"; g.fillRect(cx + o, cy + i * 2, w, 2);
+    });
+    g.fillStyle = "#ff7b00"; g.fillRect(cx - 1, cy + 8, 10, 1);
+  })();
+
+  /* ---------- state ---------- */
+  let state = "idle", caught = 0, missed = 0, t = 0, px = (PMIN + PMAX) / 2;
+  let bricks = [], parts = [], spawn = 0, target = null, best = parseFloat(store.get("amirnlz.best")) || 0;
+  const keys = { left:false, right:false };
+  const cells = [...document.querySelectorAll("#meter i")];
+  const badgeEls = [...document.querySelectorAll(".badges li")];
+  const BADGE_LABEL = { first:"First brick", half:"Halfway there", sure:"Sure hands" };
+  let badges = {};
+  try { badges = JSON.parse(store.get("amirnlz.badges")) || {}; } catch {}
+
+  function renderBadges(){
+    badgeEls.forEach(li => {
+      const got = !!badges[li.dataset.id];
+      li.classList.toggle("got", got);
+      li.querySelector(".sr").textContent = got ? "unlocked" : "locked";
+    });
+  }
+  function unlock(id){
+    if (badges[id]) return;
+    badges[id] = true; store.set("amirnlz.badges", JSON.stringify(badges)); renderBadges();
+    $("live").textContent = "Achievement unlocked: " + BADGE_LABEL[id];
+  }
+  function showBest(){ $("best").textContent = best ? best.toFixed(1) + "s" : "--"; }
+  function ui(){
+    $("count").textContent = caught + "/" + GOAL;
+    $("meter").setAttribute("aria-valuenow", caught);
+    cells.forEach((c, i) => c.classList.toggle("on", i < caught));
+    if (caught >= 1) unlock("first");
+    if (caught >= 5) unlock("half");
+  }
+  function overlay(title, text, note, btn){
+    $("ovTitle").textContent = title; $("ovText").textContent = text;
+    $("ovNote").textContent = note; $("ovNote").className = "hint";
+    $("ovBtn").textContent = btn; $("overlay").hidden = false;
+  }
+
+  /* ---------- game flow ---------- */
+  function start(){
+    caught = missed = 0; t = 0; bricks = []; parts = []; spawn = .4;
+    px = (PMIN + PMAX) / 2; target = null; state = "play";
+    $("overlay").hidden = true; $("time").textContent = "0.0s"; ui();
+  }
+  function win(){
+    state = "won";
+    const isBest = !best || t < best;
+    if (isBest){ best = t; store.set("amirnlz.best", String(t)); }
+    if (missed === 0) unlock("sure");
+    showBest();
+    if (!reduceMotion) burst(BX + BW / 2, GROUND - 90, ["#ffd23f","#e4572e","#7bd88f","#3a86ff","#fff1d0"], 40, -1.4);
+    const msg = "Built in " + t.toFixed(1) + "s with " + missed + " dropped " + (missed === 1 ? "brick." : "bricks.");
+    overlay("Construction complete", msg, isBest ? "New best time." : "", "Build again");
+    if (isBest) $("ovNote").className = "hint note";
+    $("live").textContent = "Construction complete. " + msg;
+    $("ovBtn").focus();
+  }
+  function burst(x, y, color, n, dir){
+    for (let i = 0; i < n; i++)
+      parts.push({
+        x, y, vx:(Math.random() - .5) * 90, vy:dir * (30 + Math.random() * 70),
+        life:.5 + Math.random() * .6, c:Array.isArray(color) ? color[i % color.length] : color
+      });
+  }
+
+  function update(dt){
+    for (let i = parts.length - 1; i >= 0; i--){
+      const p = parts[i]; p.vy += 220 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+      if (p.life <= 0 || p.y > GROUND) parts.splice(i, 1);
+    }
+    if (state !== "play") return;
+    t += dt; $("time").textContent = t.toFixed(1) + "s";
+
+    const dir = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
+    if (dir){ px += dir * 110 * dt; target = null; }
+    else if (target !== null){
+      const d = target - px, s = 200 * dt;
+      px += Math.abs(d) <= s ? d : Math.sign(d) * s;
+    }
+    px = Math.max(PMIN, Math.min(PMAX, px));
+
+    spawn -= dt;
+    if (spawn <= 0){ bricks.push({ x:8 + Math.random() * 232, y:-6 }); spawn = Math.max(.55, .95 - caught * .04); }
+
+    const vy = 55 + caught * 5;
+    for (let i = bricks.length - 1; i >= 0; i--){
+      const b = bricks[i]; b.y += vy * dt;
+      if (b.x + 9 > px - 2 && b.x < px + 13 && b.y + 5 >= PY - 1 && b.y <= PY + 6){
+        bricks.splice(i, 1); caught++; burst(b.x + 4, b.y, "#ffd23f", 6, -1); ui();
+        if (caught >= GOAL){ win(); return; }
+      } else if (b.y + 5 >= GROUND){
+        bricks.splice(i, 1); missed++; burst(b.x + 4, GROUND - 1, "#b4532f", 5, -.6);
+      }
+    }
+  }
+
+  function draw(){
+    ctx.drawImage(bg, 0, 0);
+    for (let i = caught; i < GOAL; i++){                      // blueprint of unbuilt rows
+      const y = GROUND - ROW_H * (i + 1);
+      ctx.fillStyle = "#ffffff12"; ctx.fillRect(BX, y, BW, ROW_H);
+      ctx.fillStyle = "#8a7fc0"; ctx.fillRect(BX, y + ROW_H - 1, BW, 1);
+    }
+    for (let i = 0; i < caught; i++) wallRow(ctx, i);
+    if (state === "won"){
+      ctx.fillStyle = "#4a2c17"; ctx.fillRect(BX + 17, GROUND - 14, 10, 14);
+      ctx.fillStyle = "#ffd23f"; ctx.fillRect(BX + 24, GROUND - 7, 1, 1);
+      [BX + 6, BX + 30].forEach(wx => {
+        ctx.fillStyle = "#ffd23f"; ctx.fillRect(wx, GROUND - 56, 8, 8);
+        ctx.fillStyle = "#7a2a14"; ctx.fillRect(wx + 3, GROUND - 56, 1, 8); ctx.fillRect(wx, GROUND - 53, 8, 1);
+      });
+      const top = GROUND - ROW_H * GOAL;
+      ctx.fillStyle = "#fff1d0"; ctx.fillRect(BX + 22, top - 18, 1, 18);
+      ctx.fillStyle = "#ffb703"; ctx.fillRect(BX + 23, top - 18, 10, 6);
+    }
+    bricks.forEach(b => brick(ctx, Math.round(b.x), Math.round(b.y)));
+    sprite(ctx, PLAYER, PAL, Math.round(px), PY);
+    parts.forEach(p => { ctx.fillStyle = p.c; ctx.fillRect(Math.round(p.x), Math.round(p.y), 2, 2); });
+  }
+
+  let last = 0;
+  function frame(now){
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    update(dt); draw(); requestAnimationFrame(frame);
+  }
+
+  /* ---------- input ---------- */
+  const LEFT = ["ArrowLeft","a","A"], RIGHT = ["ArrowRight","d","D"];
+  addEventListener("keydown", e => {
+    if (LEFT.includes(e.key)) keys.left = true;
+    else if (RIGHT.includes(e.key)) keys.right = true;
+    else if (e.key === "Enter" && state !== "play" && e.target === document.body) start();
+  });
+  addEventListener("keyup", e => {
+    if (LEFT.includes(e.key)) keys.left = false;
+    else if (RIGHT.includes(e.key)) keys.right = false;
+  });
+  addEventListener("blur", () => { keys.left = keys.right = false; });
+
+  let pressed = false;
+  const toX = e => { const r = cv.getBoundingClientRect(); return (e.clientX - r.left) / r.width * W - 5.5; };
+  cv.addEventListener("pointerdown", e => { pressed = true; target = toX(e); cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", e => { if (e.pointerType === "mouse" || pressed) target = toX(e); });
+  const release = e => { pressed = false; if (e.pointerType !== "mouse") target = null; };
+  cv.addEventListener("pointerup", release);
+  cv.addEventListener("pointercancel", release);
+  cv.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") target = null; });
+
+  [["padL","left"],["padR","right"]].forEach(([id, k]) => {
+    const b = $(id), set = v => () => { keys[k] = v; };
+    b.addEventListener("pointerdown", set(true));
+    ["pointerup","pointerleave","pointercancel"].forEach(ev => b.addEventListener(ev, set(false)));
+    b.addEventListener("contextmenu", e => e.preventDefault());
+  });
+
+  $("ovBtn").addEventListener("click", start);
+
+  /* ---------- contact ---------- */
+  $("copy").addEventListener("click", async () => {
+    const msg = $("copyMsg");
+    try {
+      await navigator.clipboard.writeText("amiirnlz79@gmail.com");
+      msg.textContent = "Copied";
+    } catch {
+      const range = document.createRange(); range.selectNodeContents($("mail"));
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      msg.textContent = "Press Ctrl+C to copy";
+    }
+    setTimeout(() => { msg.textContent = ""; }, 2500);
+  });
+
+  renderBadges(); showBest(); ui();
+  requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
