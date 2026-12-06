@@ -1,0 +1,25 @@
+{
+  "name": "amirnlz.github.io",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Personal site of Amir: a static, dependency-free pixel-art page.",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint:html": "html-validate index.html 404.html",
+    "lint:js": "eslint assets/js",
+    "check": "npm run format:check && npm run lint:html && npm run lint:js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "globals": "^15.0.0",
+    "html-validate": "^11.26.0",
+    "prettier": "^3.3.0"
+  }
+}
